@@ -1,3 +1,4 @@
+
 #include <stdlib.h>
 #include <string.h>
 #include "session.h"
@@ -10,7 +11,12 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
 	if (!s)
 		return NULL;
 
-	s->id = (char *)id;
+s->id = malloc(strlen(id) + 1);
+if (!s->id) {
+        free(s);
+        return NULL;
+}
+strcpy(s->id, id);
 
 	s->uid = uid;
 
@@ -65,4 +71,5 @@ void session_destroy(session_t *s)
 
 	free(s->data);
 	free(s);
+
 }
