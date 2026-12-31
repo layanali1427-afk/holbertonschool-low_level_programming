@@ -1,10 +1,24 @@
 #include "main.h"
 
 /**
- * palindrome_check - Checks matching characters recursively
+ * palindrome_length - Finds the length of a string recursively
+ * @s: String to measure
+ *
+ * Return: Length of the string
+ */
+int palindrome_length(char *s)
+{
+	if (*s == '\0')
+		return (0);
+
+	return (1 + palindrome_length(s + 1));
+}
+
+/**
+ * palindrome_check - Compares characters recursively
  * @s: String to check
- * @start: Index of first character
- * @end: Index of last character
+ * @start: First character index
+ * @end: Last character index
  *
  * Return: 1 if palindrome, 0 otherwise
  */
@@ -20,17 +34,14 @@ int palindrome_check(char *s, int start, int end)
 }
 
 /**
- * is_palindrome - Checks whether a string is a palindrome
+ * is_palindrome - Checks if a string is a palindrome
  * @s: String to check
  *
  * Return: 1 if palindrome, 0 otherwise
  */
 int is_palindrome(char *s)
 {
-	int len = 0;
-
-	while (s[len] != '\0')
-		len++;
+	int len = palindrome_length(s);
 
 	return (palindrome_check(s, 0, len - 1));
 }
